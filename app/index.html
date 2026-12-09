@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ИИ в робототехнике — интерактивный веб-опыт: промышленные, сервисные и медицинские роботы, взаимодействие человека и робота. КНИТУ-КАИ, 2026.">
+  <title>ИИ В РОБОТОТЕХНИКЕ — интерактивный веб-опыт</title>
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-logo">ИИ<span>/</span>РОБОТЫ</div>
+      <div class="preloader-bar"><i id="preloaderFill"></i></div>
+      <div class="preloader-pct" id="preloaderPct">0%</div>
+    </div>
+  </div>
+
+  <!-- ============ CURSOR / RAIL / HEADER ============ -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <div class="rail" aria-hidden="true">
+    <span class="rail-label" id="railLabel">00 — СТАРТ</span>
+    <div class="rail-track"><i id="railFill"></i></div>
+  </div>
+
+  <header class="site-head">
+    <a class="logo" href="#hero">ИИ<span>/</span>РОБОТЫ</a>
+    <nav class="head-nav" aria-label="Разделы">
+      <a href="#industrial">01 Промышленные</a>
+      <a href="#service">02 Сервисные</a>
+      <a href="#medical">03 Медицинские</a>
+      <a href="#hri">04 HRI</a>
+      <a href="#future">05 Будущее</a>
+    </nav>
+    <span class="head-tag">САМОСТОЯТЕЛЬНАЯ РАБОТА · ИНФОРМАТИКА</span>
+  </header>
+
+  <main id="smooth-content">
+
+    <!-- ============ 00 / HERO ============ -->
+    <section class="panel hero" id="hero" data-section="00 — СТАРТ">
+      <video class="bg-video" id="heroVideo" src="media/spot-hero.webm" poster="media/spot-utility.jpg"
+             muted autoplay loop playsinline preload="metadata" aria-hidden="true"></video>
+      <div class="video-veil"></div>
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="kicker" data-reveal>ГЛУБОКИЕ НЕЙРОСЕТИ · МАШИННОЕ ЗРЕНИЕ · SLAM · RL · HRI</p>
+        <h1 class="display">
+          <span class="line"><span>ИИ&nbsp;В</span></span>
+          <span class="line"><span>РОБОТО-</span></span>
+          <span class="line grad"><span>ТЕХНИКЕ</span></span>
+        </h1>
+        <p class="sub" data-reveal>От промышленных конвейеров — до операционных.
+          Робот, который видит, учится и работает рядом с человеком.</p>
+        <a class="cta" href="#industrial" data-reveal>
+          <span>ИССЛЕДОВАТЬ</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span>СКРОЛЛ / ИССЛЕДУЙ</span>
+        <span>ЧАСТИЦЫ = СИЛУЭТ SPOT · КУРСОР ИХ РАСТАЛКИВАЕТ</span>
+        <span>WEBGL · GLSL</span>
+      </div>
+    </section>
+
+    <!-- ============ 01 / INDUSTRIAL ============ -->
+    <section class="panel" id="industrial" data-section="01 — ПРОМЫШЛЕННЫЕ">
+      <div class="panel-head">
+        <span class="num" data-reveal>01</span>
+        <h2 class="display-sm" data-reveal>ПРОМЫШЛЕННАЯ<br><em>АВТОМАТИЗАЦИЯ</em></h2>
+        <p class="panel-lead" data-reveal>Манипулятор учится сам: машинное зрение находит деталь,
+          обучение с подкреплением подбирает траекторию, предиктивная аналитика чинит станок до поломки.</p>
+      </div>
+
+      <div class="duo" data-reveal>
+        <div class="lab-stage" data-cursor="drag">
+          <canvas id="armCanvas" aria-label="3D-манипулятор: вращайте мышью, слайдер меняет стадию обучения"></canvas>
+          <div class="lab-hud"><span class="lab-title">3D · ORBIT CONTROLS</span><span class="lab-read" id="armRead">СТАДИЯ: ХАОС</span></div>
+        </div>
+        <div class="media-col">
+          <figure class="video-card">
+            <video data-lazy-video src="media/robot-arm-lab.webm" poster="media/spot-factory.jpg"
+                   muted loop playsinline preload="metadata" aria-label="Видео: робот-манипулятор в автономной лаборатории"></video>
+            <figcaption>Робот-манипулятор в автономной лаборатории · CC BY 4.0</figcaption>
+          </figure>
+          <figure class="img-card">
+            <img src="media/spot-factory.jpg" alt="Spot выполняет инспекцию на пищевом производстве" loading="lazy">
+            <figcaption>Spot на пищевом производстве · © Boston Dynamics</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <ul class="bullets" data-reveal>
+        <li><b>Компьютерное зрение</b><span>YOLO-класс модели находит и локализует детали при меняющемся свете</span></li>
+        <li><b>Reinforcement Learning</b><span>робот сам учит оптимальные траектории захвата — без программирования каждого движения</span></li>
+        <li><b>Предиктивная аналитика</b><span>ИИ слышит вибрации и предсказывает поломку до её возникновения</span></li>
+      </ul>
+
+      <div class="lab-controls" data-reveal>
+        <label class="ctl">
+          <span>Эволюция обучения</span>
+          <input type="range" id="trainSlider" min="0" max="2" value="0" step="0.01">
+        </label>
+        <div class="stages"><span>ХАОС</span><span>ПОПЫТКИ</span><span>МАСТЕРСТВО</span></div>
+      </div>
+
+      <div class="formula" data-reveal>
+        <span class="f-cap">ФУНКЦИЯ ПОТЕРЬ · MSE + L2-РЕГУЛЯРИЗАЦИЯ</span>
+        <span class="katex-formula" data-display
+              data-tex="L=\frac{1}{N}\sum_{i=1}^{N}\left\lVert \vec{p}_{\mathrm{pred}}^{(i)}-\vec{p}_{\mathrm{true}}^{(i)}\right\rVert^{2}+\lambda\left\lVert \nabla_{\theta}f_{\theta}\right\rVert^{2}"></span>
+        <span class="f-note">p_pred — предсказанная позиция детали · p_true — реальная · λ — сила регуляризации</span>
+      </div>
+    </section>
+
+    <!-- ============ 02 / SERVICE (SPOT) ============ -->
+    <section class="panel service" id="service" data-section="02 — СЕРВИСНЫЕ">
+      <video class="bg-video" data-lazy-video src="media/spot-hero.webm" poster="media/spot-teammate.jpg"
+             muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="video-veil dark"></div>
+      <canvas id="lidarCanvas" aria-label="Наложение LiDAR-облака точек поверх видео Spot"></canvas>
+      <div class="service-inner">
+        <div class="panel-head">
+          <span class="num" data-reveal>02</span>
+          <h2 class="display-sm" data-reveal>НАВИГАЦИЯ В<br><em>ХАОТИЧНОЙ СРЕДЕ</em></h2>
+          <p class="panel-lead" data-reveal>Spot одновременно строит карту мира и своё место в нём —
+            это SLAM. Смотрите, как лазерный луч сканирует пространство поверх видео.</p>
+        </div>
+        <div class="chips" data-reveal>
+          <span class="chip active">SLAM</span><span class="chip active">A* ПЛАНИРОВАНИЕ</span><span class="chip active">LIDAR</span><span class="chip">ФИЛЬТР КАЛМАНА</span>
+        </div>
+        <div class="formula" data-reveal>
+          <span class="f-cap">ФИЛЬТР КАЛМАНА · ОЦЕНКА СОСТОЯНИЯ</span>
+          <span class="katex-formula"
+                data-tex="\hat{x}_{k|k}=\hat{x}_{k|k-1}+K_{k}\left(z_{k}-H_{k}\hat{x}_{k|k-1}\right)"></span>
+          <span class="katex-formula"
+                data-tex="K_{k}=P_{k|k-1}H_{k}^{T}\left(H_{k}P_{k|k-1}H_{k}^{T}+R_{k}\right)^{-1}"></span>
+          <span class="f-note">x̂ — оценка состояния · z — измерение · K — коэффициент усиления Калмана</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 03 / MEDICAL ============ -->
+    <section class="panel" id="medical" data-section="03 — МЕДИЦИНСКИЕ">
+      <div class="panel-head">
+        <span class="num" data-reveal>03</span>
+        <h2 class="display-sm" data-reveal>МИКРОННАЯ<br><em>ТОЧНОСТЬ</em></h2>
+        <p class="panel-lead" data-reveal>Хирург ведёт джойстик — робот убирает тремор и сотни раз в секунду
+          решает обратную кинематику: какие углы суставов дадут нужное движение инструмента.</p>
+      </div>
+
+      <div class="duo" data-reveal>
+        <div class="lab-stage" data-cursor="drag">
+          <canvas id="tremorCanvas" aria-label="Ведите курсор: сырая дрожащая траектория и сглаженная роботом"></canvas>
+          <div class="lab-hud"><span class="lab-title">КУРСОР = ДЖОЙСТИК ХИРУРГА</span><span class="lab-read" id="tremorRead">ВЕДИТЕ КУРСОР</span></div>
+        </div>
+        <div class="media-col">
+          <figure class="video-card">
+            <video data-lazy-video src="media/surgical-robot.ogv"
+                   muted loop playsinline preload="none" aria-label="Видео: робот-ассистент в витреоретинальной хирургии"></video>
+            <figcaption>Робот-ассистент в витреоретинальной хирургии · CC (BMC Surgery / PLOS ONE)</figcaption>
+          </figure>
+          <div class="jacob" id="jacobianGrid" aria-label="Матрица Якоби, значения меняются при движении курсора">
+            <span class="j-cap">J(q) =</span>
+            <span class="j-matrix">
+              <b data-j="11">+1.00</b><b data-j="12">0.00</b><b data-j="13">0.00</b>
+              <b data-j="21">0.00</b><b data-j="22">+1.00</b><b data-j="23">0.00</b>
+              <b data-j="31">0.00</b><b data-j="32">0.00</b><b data-j="33">+1.00</b>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-controls" data-reveal>
+        <label class="ctl">
+          <span>Сила тремора</span>
+          <input type="range" id="tremorSlider" min="0" max="100" value="55">
+          <output id="tremorOut">55%</output>
+        </label>
+      </div>
+
+      <div class="formula big" data-reveal>
+        <span class="f-cap">МАТРИЦА ЯКОБИ · ОБРАТНАЯ КИНЕМАТИКА</span>
+        <span class="katex-formula" data-display
+              data-tex="\vec{v}=J(\vec{q})\cdot\dot{\vec{q}}=\begin{pmatrix}\dfrac{\partial x}{\partial q_1}&\cdots&\dfrac{\partial x}{\partial q_n}\\[6pt]\dfrac{\partial y}{\partial q_1}&\cdots&\dfrac{\partial y}{\partial q_n}\\[6pt]\dfrac{\partial z}{\partial q_1}&\cdots&\dfrac{\partial z}{\partial q_n}\end{pmatrix}\begin{pmatrix}\dot{q}_1\\ \vdots\\ \dot{q}_n\end{pmatrix},\qquad \dot{\vec{q}}=J^{+}(\vec{q})\cdot\vec{v}"></span>
+        <span class="f-note">J⁺ — псевдообратная матрица Мура–Пенроуза · робот решает это 500+ раз в секунду</span>
+      </div>
+    </section>
+
+    <!-- ============ 04 / HRI ============ -->
+    <section class="panel" id="hri" data-section="04 — ЧЕЛОВЕК + РОБОТ">
+      <div class="panel-head">
+        <span class="num" data-reveal>04</span>
+        <h2 class="display-sm" data-reveal>КОЛЛАБОРАТИВНОЕ<br><em>ВЗАИМОДЕЙСТВИЕ</em></h2>
+        <p class="panel-lead" data-reveal>Кобот чувствует прикосновение и мгновенно уступает дорогу.
+          Ведите курсор по сцене: робот «отскакивает» как пружина, вокруг курсора — зона безопасности.</p>
+      </div>
+
+      <div class="duo" data-reveal>
+        <div class="lab-stage tall" data-cursor="drag">
+          <canvas id="hriCanvas" aria-label="3D-робот отскакивает от курсора, вокруг курсора зона безопасности"></canvas>
+          <div class="lab-hud"><span class="lab-title">GLB · SPRING PHYSICS</span><span class="lab-read" id="hriRead">СИЛА: 0 Н</span></div>
+        </div>
+        <div class="media-col">
+          <figure class="img-card">
+            <img src="media/spot-teammate.jpg" alt="Spot — напарник человека на промышленной площадке" loading="lazy">
+            <figcaption>Your teammate, your tool · © Boston Dynamics</figcaption>
+          </figure>
+          <ul class="bullets vertical">
+            <li><b>Сенсорная кожа</b><span>датчики давления и температуры по всей поверхности</span></li>
+            <li><b>Распознавание эмоций</b><span>ИИ читает мимику и тон голоса</span></li>
+            <li><b>Импедансное управление</b><span>поведение «мягкой пружины» с настраиваемой жёсткостью</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="formula" data-reveal>
+        <span class="f-cap">ИМПЕДАНСНОЕ УПРАВЛЕНИЕ</span>
+        <span class="katex-formula" data-display
+              data-tex="\vec{F}=M_{d}\ddot{\vec{x}}+B_{d}\dot{\vec{x}}+K_{d}\vec{x}"></span>
+        <span class="f-note">M_d — виртуальная масса · B_d — демпфирование · K_d — жёсткость</span>
+      </div>
+    </section>
+
+    <!-- ============ 05 / FUTURE + FOOTER ============ -->
+    <section class="panel future" id="future" data-section="05 — БУДУЩЕЕ">
+      <div class="panel-head">
+        <span class="num" data-reveal>05</span>
+        <h2 class="display-sm" data-reveal>БУДУЩЕЕ<br><em>УЖЕ ЛЕТИТ</em></h2>
+        <p class="panel-lead" data-reveal>Нейроморфные чипы мыслят как мозг, рой простых роботов действует
+          как единый организм. Наведите курсор на сцену — рой соберётся в слово.</p>
+      </div>
+
+      <div class="lab-stage wide" data-reveal data-cursor="drag">
+        <canvas id="boidsCanvas" aria-label="Рой из 100 дронов собирается в слово БУДУЩЕЕ"></canvas>
+        <div class="lab-hud"><span class="lab-title">РОЙ · BOIDS</span><span class="lab-read" id="boidsRead">ДРОНОВ: 100 · ФОРМА: РОЙ</span></div>
+      </div>
+
+      <div class="future-cards" data-reveal>
+        <article class="fcard"><span class="fcap">НЕЙРОМОРФЫ</span><h3>Чипы-нейроны</h3><p>Intel Loihi 2: событийные вычисления в тысячу раз энергоэффективнее GPU.</p></article>
+        <article class="fcard"><span class="fcap">РОЕВОЙ ИИ</span><h3>Сотни = один</h3><p>Правило Боида: сцепление, разделение, выравнивание — без центрального мозга.</p></article>
+        <article class="fcard"><span class="fcap">ГЛАВНОЕ</span><h3>Человек в центре</h3><p>Контроль и ответственность остаются за человеком.</p></article>
+      </div>
+
+      <div class="formula" data-reveal>
+        <span class="f-cap">АЛГОРИТМ BOIDS · C. REYNOLDS, 1986</span>
+        <span class="katex-formula"
+              data-tex="\vec{v}_{i}=\vec{v}_{i}+\vec{c}_{\mathrm{cohesion}}+\vec{s}_{\mathrm{separation}}+\vec{a}_{\mathrm{alignment}}"></span>
+        <span class="f-note">c — сцепление к центру соседей · s — разделение · a — выравнивание скорости</span>
+      </div>
+
+      <!-- Контрольные вопросы и источники (требование самостоятельной работы) -->
+      <div class="acc" id="qa" data-reveal>
+        <h3 class="acc-title">ПРОВЕРЬ СЕБЯ</h3>
+        <details><summary>Что такое робот и из каких подсистем он состоит?<i></i></summary><p>Робот — управляемое устройство: сенсоры (камеры, лидары, датчики силы) → «мозг» (ИИ) → актуаторы. Три контура: восприятие, решение, действие.</p></details>
+        <details><summary>Чем промышленные роботы отличаются от сервисных?<i></i></summary><p>Промышленные работают в структурированной среде с повторяемыми операциями; сервисные живут в среде человека и потому требуют SLAM, распознавания речи и социального поведения.</p></details>
+        <details><summary>Что такое SLAM и зачем нужен фильтр Калмана?<i></i></summary><p>SLAM — одновременная локализация и картографирование. Калмановский фильтр сливает шумные измерения с прогнозом движения, давая гладкую оценку позиции.</p></details>
+        <details><summary>Что описывает матрица Якоби в хирургическом роботе?<i></i></summary><p>Связь скоростей суставов и скорости эффектора. ИИ решает обратную задачу через псевдообратную матрицу — сотни раз в секунду, попутно сглаживая тремор хирурга.</p></details>
+        <details><summary>Почему кобот безопасен для человека?<i></i></summary><p>Импедансное управление делает его «мягким»: сила реакции ограничена виртуальной массой, демпфированием и жёсткостью; плюс сенсорная кожа и зоны безопасности.</p></details>
+      </div>
+
+      <div class="sources" id="sources" data-reveal>
+        <h3 class="acc-title">ИСТОЧНИКИ</h3>
+        <ol>
+          <li>Boston Dynamics — Spot, Atlas: официальные страницы продуктов и медиа-материалы (bostondynamics.com)</li>
+          <li>International Federation of Robotics — World Robotics Report (ifr.org)</li>
+          <li>Lynch K., Park F. — Modern Robotics: Mechanics, Planning, and Control</li>
+          <li>Reynolds C. — Boids: симуляция стайного поведения (1986)</li>
+          <li>Калман Р. — A New Approach to Linear Filtering and Prediction Problems (1960)</li>
+          <li>Видео: Wikimedia Commons — «Spot construction robot» (CC BY-SA 4.0), «Robot arm R2» (CC BY 4.0), витреоретинальная хирургия (CC, PLOS ONE)</li>
+          <li>Документация three.js, GSAP ScrollTrigger, Lenis, KaTeX</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-foot">
+    <div class="foot-grid">
+      <div class="foot-brand">ИИ<span>/</span>РОБОТЫ</div>
+      <div class="foot-author">
+        <span class="fcap">АВТОР</span>
+        <ul>
+          <li><b>Фамилия Имя Отчество</b></li>
+          <li>КНИТУ-КАИ · группа <b>____</b></li>
+          <li><a href="mailto:example@mail.ru">example@mail.ru</a></li>
+          <li>Самостоятельная работа по дисциплине «Информатика» · 2026</li>
+        </ul>
+      </div>
+      <div class="foot-nav">
+        <span class="fcap">РАЗДЕЛЫ</span>
+        <a href="#industrial">01 Промышленные</a>
+        <a href="#service">02 Сервисные</a>
+        <a href="#medical">03 Медицинские</a>
+        <a href="#hri">04 Человек + робот</a>
+        <a href="#future">05 Будущее</a>
+      </div>
+      <div class="foot-tech">
+        <span class="fcap">ТЕХНОЛОГИИ</span>
+        <p>Vite · Three.js 0.160 (OrbitControls, GLTF/DRACO) · GSAP + ScrollTrigger · Lenis · KaTeX · GLSL</p>
+        <p class="disclaimer">Медиа-материалы © Boston Dynamics, используются в образовательных целях. Видео-фрагменты — Wikimedia Commons (CC).</p>
+        <a href="#hero">↑ НАВЕРХ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
