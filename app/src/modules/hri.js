@@ -63,7 +63,13 @@ export function initHRI() {
   /* ---------- GLB ---------- */
   let mixer = null;
   const draco = new DRACOLoader();
-  draco.setDecoderPath(new URL('../../public/draco/', import.meta.url).href);
+  // dev-сервер: public/ отдаётся в корне; сборка: dist/assets/*.js → ../draco/
+  // (слэш на конце обязателен — DRACOLoader приклеивает имена файлов напрямую)
+  draco.setDecoderPath(
+    import.meta.env && import.meta.env.DEV
+      ? '/draco/'
+      : new URL('../draco/', import.meta.url).href
+  );
   const loader = new GLTFLoader();
   loader.setDRACOLoader(draco);
   loader.load(
